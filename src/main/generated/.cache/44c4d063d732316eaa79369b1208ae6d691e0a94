@@ -1,0 +1,5 @@
+// 26.2	-999999999-01-01T00:00:00	VanillaPlus/Tags for minecraft:item
+041cee5c3a7b048e455ca178e051b71a09c3532c data/minecraft/tags/item/arrows.json
+9e39c25c58b27193239fcd3bb8517728208449e0 data/vanillaplus/tags/item/equipment.json
+a1bd210322e8ce5cc985a800f14816f7d4a46e9b data/vanillaplus/tags/item/luck_basic_loot.json
+bfec30d7f51eb60bae870b3e81246698969db5ce data/vanillaplus/tags/item/reforge_materials.json

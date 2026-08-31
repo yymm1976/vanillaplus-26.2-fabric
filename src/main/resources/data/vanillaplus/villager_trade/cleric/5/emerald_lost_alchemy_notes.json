@@ -1,0 +1,11 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 24.0
+  },
+  "gives": {
+    "id": "vanillaplus:lost_alchemy_notes"
+  },
+  "max_uses": 1.0,
+  "xp": 15.0
+}

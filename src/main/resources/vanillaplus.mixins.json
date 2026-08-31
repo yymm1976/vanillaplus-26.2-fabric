@@ -1,0 +1,43 @@
+{
+	"required": true,
+	"package": "com.vanillaplus.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"LootTableMixin",
+		"LivingEntityMixin",
+		"LivingEntityAccessor",
+		"MobMixin",
+		"SilverfishMixin",
+		"AbstractArrowMixin",
+		"AbstractArrowAccessor",
+		"EntityMixin",
+		"MobConvertMixin",
+		"MobTargetMixin",
+		"PlayerMixin",
+		"DragonFireballMixin",
+		"AnvilMenuMixin",
+		"CauldronInteractionDispatcherAccessor",
+		"ItemStackMixin",
+		"SmithingMenuMixin",
+		"RaidMixin",
+		"EnderDragonFightMixin",
+		"BrewingStandBlockEntityMixin",
+		"BrewingStandIngredientsSlotMixin",
+		"TrialSpawnerMixin",
+		"ItemCombinerMenuAccessor",
+		"LeaderMixin",
+		"VoidCloakGateMixin",
+		"RandomizableContainerMixin",
+		"ItemEntityMixin",
+		"CraftingMenuMixin",
+		"CrafterBlockMixin",
+		"WitherBossMixin",
+		"WitherSkullMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
