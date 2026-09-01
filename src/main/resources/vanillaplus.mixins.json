@@ -32,7 +32,8 @@
 		"CraftingMenuMixin",
 		"CrafterBlockMixin",
 		"WitherBossMixin",
-		"WitherSkullMixin"
+		"WitherSkullMixin",
+		"MenuClickMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

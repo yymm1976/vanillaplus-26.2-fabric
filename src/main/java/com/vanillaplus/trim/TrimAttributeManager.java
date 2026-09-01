@@ -33,8 +33,13 @@ public final class TrimAttributeManager {
 	private static final Map<UUID, TrimCounts> LAST_COUNTS = new ConcurrentHashMap<>();
 
 	public static void init() {
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-				clear(handler.getPlayer().getUUID()));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			// The player entity is null when a connection is dropped before the
+			// player is set up (login-phase kick, handshake failure).
+			if (handler.player != null) {
+				clear(handler.player.getUUID());
+			}
+		});
 		// Respawn creates a fresh entity without the runtime modifiers; drop the
 		// cache so update() re-applies them instead of seeing "no change".
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
@@ -49,7 +54,17 @@ public final class TrimAttributeManager {
 		TrimCounts counts = FunctionalTrimHelper.from(player);
 		TrimCounts last = LAST_COUNTS.put(player.getUUID(), counts);
 		if (counts.equals(last)) {
+			// Unchanged since last tick: the modifiers already sit on the
+			// attribute instances and nothing else writes these ids, so the
+			// per-tick work stops at the rebuild comparison (P2-3).
 			return;
+		}
+		if (last != null) {
+			// State change: tear the previous contributions down first so a
+			// direction change (e.g. 2 copper -> 0) cannot leave a stale bonus.
+			// The initial tick (last == null) arrives on a fresh join where the
+			// modifiers cannot pre-exist.
+			removeAll(player);
 		}
 
 		applyModifier(player, Attributes.BLOCK_INTERACTION_RANGE, REACH_BLOCK,
@@ -64,6 +79,22 @@ public final class TrimAttributeManager {
 				counts.emerald() * VanillaPlusConfig.trimLuckPerPiece, AttributeModifier.Operation.ADD_VALUE);
 	}
 
+	private static void removeAll(ServerPlayer player) {
+		remove(player, Attributes.BLOCK_INTERACTION_RANGE, REACH_BLOCK);
+		remove(player, Attributes.ENTITY_INTERACTION_RANGE, REACH_ENTITY);
+		remove(player, Attributes.ATTACK_SPEED, ATTACK_SPEED);
+		remove(player, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE);
+		remove(player, Attributes.LUCK, LUCK);
+	}
+
+	private static void remove(ServerPlayer player,
+			Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, Identifier id) {
+		AttributeInstance instance = player.getAttribute(attribute);
+		if (instance != null) {
+			instance.removeModifier(id);
+		}
+	}
+
 	private static void applyModifier(
 			ServerPlayer player,
 			Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute,
@@ -75,7 +106,6 @@ public final class TrimAttributeManager {
 			return;
 		}
 
-		instance.removeModifier(id);
 		if (amount != 0.0) {
 			instance.addOrReplacePermanentModifier(new AttributeModifier(id, amount, operation));
 		}

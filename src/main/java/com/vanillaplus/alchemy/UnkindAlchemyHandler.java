@@ -61,6 +61,11 @@ public final class UnkindAlchemyHandler {
 	}
 
 	public static void onMeleeAttack(LivingEntity attacker, LivingEntity target) {
+		// Player#attack also runs on the client as the swing prediction; igniting
+		// there would flash and then be rolled back by the server state (P1-3).
+		if (attacker.level().isClientSide()) {
+			return;
+		}
 		if (hasLavaBlood(attacker)) {
 			target.igniteForSeconds(4.0f);
 		}

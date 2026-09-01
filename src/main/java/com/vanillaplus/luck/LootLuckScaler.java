@@ -55,6 +55,13 @@ public final class LootLuckScaler implements Consumer<ItemStack> {
 			return;
 		}
 
+		// Hard output ceiling (P2-6, round-12 audit): the multiplier is config,
+		// and max=100 stacked with overload 2 would expand one 64-stack into
+		// 12800 items at the global loot choke point. The ceiling lives in the
+		// config SPEC (luckMaxOutputFactor, default 8x); anything above is a
+		// misconfiguration.
+		factor = Math.min(factor, com.vanillaplus.config.VanillaPlusConfig.luckMaxOutputFactor);
+
 		long remaining = (long) Math.floor(stack.getCount() * factor);
 		int maxStack = Math.max(1, stack.getMaxStackSize());
 		while (remaining > 0L) {

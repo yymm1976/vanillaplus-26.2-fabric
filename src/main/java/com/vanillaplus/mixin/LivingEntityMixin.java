@@ -31,6 +31,15 @@ public class LivingEntityMixin {
 	@Unique
 	private static final ThreadLocal<Boolean> VANILLAPLUS$REFLECTING_THORNS = ThreadLocal.withInitial(() -> false);
 
+	/**
+	 * Web-walking. NOTE (round-12 audit, P2-2 re-verification): vanilla's
+	 * cobweb slowdown does NOT come from {@code getBlockSpeedFactor} — 26.2
+	 * bytecode shows COBWEB registers no {@code speedFactor} (stays 1.0; the
+	 * 0.4 blocks are soul sand and honey) and WebBlock#entityInside edits
+	 * movement directly. A RETURN gate on {@code != 1.0} would therefore
+	 * disable the feature, and the block read here is unavoidable; it stays at
+	 * HEAD so the answer overrides the (never-taken) vanilla web path.
+	 */
 	@Inject(method = "getBlockSpeedFactor", at = @At("HEAD"), cancellable = true)
 	private void vanillaplus$walkThroughWebs(CallbackInfoReturnable<Float> cir) {
 		LivingEntity self = (LivingEntity) (Object) this;
@@ -170,9 +179,11 @@ public class LivingEntityMixin {
 	 *
 	 * <p>When neither effect is present the redirects return vanilla's own
 	 * answers untouched, so entities in ordinary play never enter this path.
-	 * The synthetic instance's negative amplifier never touches an entity:
-	 * {@code MobEffectInstance}'s constructor clamps to [0,255], so the answer
-	 * is delivered through a subclass that overrides {@code getAmplifier}.
+	 * A vulnerability present together with resistance always answers the
+	 * net-grade synthetic instance (see the peeling note on the second
+	 * redirect); its amplifier value never constructs a MobEffectInstance with
+	 * a negative value, because the constructor clamps to [0,255] and the
+	 * subclass overrides {@code getAmplifier} instead.
 	 */
 	@Redirect(method = "getDamageAfterMagicAbsorb", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/LivingEntity;hasEffect(Lnet/minecraft/core/Holder;)Z"))
@@ -190,20 +201,21 @@ public class LivingEntityMixin {
 		net.minecraft.world.effect.MobEffectInstance vanilla = self.getEffect(resistance);
 		net.minecraft.world.effect.MobEffectInstance vulnerability = self.getEffect(
 				com.vanillaplus.effect.ModEffects.holder(com.vanillaplus.effect.ModEffectIds.VULNERABILITY));
-		if (vulnerability == null) {
+		// -1 encodes "no vulnerability" for the pure wiring function below.
+		int vulnerabilityGrade = vulnerability == null ? -1
+				: Math.min(vulnerability.getAmplifier() + 1,
+						com.vanillaplus.effect.ResistanceBudget.MAX_GRADE);
+		if (vulnerabilityGrade < 0) {
 			return vanilla;
 		}
 
 		int resistanceGrade = vanilla == null ? 0 : vanilla.getAmplifier() + 1;
-		int netGrade = com.vanillaplus.effect.ResistanceBudget.netGrade(
-				resistanceGrade, Math.min(vulnerability.getAmplifier() + 1,
-						com.vanillaplus.effect.ResistanceBudget.MAX_GRADE));
-		int amplifier = com.vanillaplus.effect.ResistanceBudget.amplifierFor(netGrade);
-		if (amplifier >= 0) {
-			// Resistance still wins; the synthetic object must only exist for a
-			// negative amplifier, otherwise vanilla's own instance is the truth.
-			return vanilla;
-		}
+		// Peeling (P1-新1, round-12 audit): with a vulnerability present the
+		// answer is always the net-grade instance — including the
+		// resistance-still-wins branch. Returning `vanilla` there served the
+		// full-strength effect and silently ignored the peel (R4+V3 answered
+		// ×0.2 instead of the documented ×0.4).
+		int amplifier = com.vanillaplus.effect.ResistanceBudget.resolvedAmplifier(resistanceGrade, vulnerabilityGrade);
 		return new net.minecraft.world.effect.MobEffectInstance(resistance) {
 			@Override
 			public int getAmplifier() {

@@ -3,9 +3,7 @@ package com.vanillaplus.handler;
 import com.vanillaplus.alchemy.UnkindAlchemyHandler;
 import com.vanillaplus.config.VanillaPlusConfig;
 import com.vanillaplus.resonance.EnchantmentResonance;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.EnderMan;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.phys.AABB;
 import com.vanillaplus.combat.CombatManager;
 import com.vanillaplus.crisis.CrisisManager;
@@ -45,8 +43,11 @@ public final class ModServerEvents {
 				EnchantmentResonance.tick(player);
 			}
 
-			if (server.getTickCount() % 20 == 0) {
-				clearVoidCloakTargets(server);
+			if (server.getTickCount() % 100 == 0) {
+				// P2-1 (round-12 audit): void-cloak targeting is enforced at the
+				// setTarget write point (MobTargetMixin), so only the enderman
+				// provoke roll remains periodic — and that is a probabilistic
+				// behaviour, not a per-tick correctness guarantee, so 5s is fine.
 				provokeEndermen(server);
 			}
 
@@ -59,26 +60,11 @@ public final class ModServerEvents {
 	}
 
 
-	private static void clearVoidCloakTargets(net.minecraft.server.MinecraftServer server) {
-		for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
-			for (ServerPlayer player : level.players()) {
-				if (!UnkindAlchemyHandler.hasVoidCloak(player)) {
-					continue;
-				}
-				AABB area = player.getBoundingBox().inflate(48.0);
-				for (Monster monster : level.getEntitiesOfClass(Monster.class, area,
-						mob -> mob.getTarget() == player)) {
-					monster.setTarget(null);
-				}
-			}
-		}
-	}
-
 	/**
 	 * Blueprint 6.1: above crisis 70, endermen hunt low-health players on their
-	 * own (落井下石). The check runs once per second; each unoccupied enderman
-	 * near a struggling player rolls the configured per-second chance, so the
-	 * behaviour stays probabilistic rather than a guaranteed swarm.
+	 * own (落井下石). The check runs every 5 seconds (P2-1); each unoccupied
+	 * enderman near a struggling player rolls the configured per-second chance,
+	 * so the behaviour stays probabilistic rather than a guaranteed swarm.
 	 */
 	private static void provokeEndermen(net.minecraft.server.MinecraftServer server) {
 		if (!CrisisManager.isInfestedHigh()) {

@@ -52,7 +52,9 @@ public final class EnchantmentResonance {
 	public static void tick(ServerPlayer player) {
 		ItemStack weapon = player.getMainHandItem();
 
-		if (hasEnchantment(player, weapon, Enchantments.FIRE_ASPECT) && player.tickCount % MELT_INTERVAL_TICKS == 0) {
+		// Cheap gate first (P2-5): the enchantment lookup walks the registry
+		// lookup chain, so paying it only on the melt tick is 10x cheaper.
+		if (player.tickCount % MELT_INTERVAL_TICKS == 0 && hasEnchantment(player, weapon, Enchantments.FIRE_ASPECT)) {
 			meltSnowAround(player);
 		}
 

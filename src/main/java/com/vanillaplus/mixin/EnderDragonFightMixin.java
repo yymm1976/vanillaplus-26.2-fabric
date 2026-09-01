@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class EnderDragonFightMixin {
 	// tryRespawn also runs when a crystal is placed with the portal incomplete;
 	// only respawnDragon executes after all four crystals are verified.
-	@Inject(method = "respawnDragon", at = @At("HEAD"))
+	@Inject(method = "respawnDragon", require = 0, at = @At("HEAD"))
 	private void vanillaplus$reportDragonRespawn(java.util.List<net.minecraft.world.entity.boss.enderdragon.EndCrystal> crystals,
 			CallbackInfo ci) {
 		CrisisManager.onEvent(CrisisEvent.DRAGON_RESPAWN);

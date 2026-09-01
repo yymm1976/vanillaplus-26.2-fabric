@@ -11,6 +11,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Void Cloak: mobs cannot target the player while the effect is active.
+ *
+ * <p>Filtering here at the single {@code setTarget} write point (P2-1,
+ * round-12 audit) removes the once-per-second {@code clearVoidCloakTargets}
+ * sweep: a mob that tries to acquire the cloaked player is refused the moment
+ * it tries, and a mob that already held the target loses it when its AI
+ * re-evaluates and re-calls {@code setTarget} with the same player.
  */
 @Mixin(Mob.class)
 public class MobTargetMixin {

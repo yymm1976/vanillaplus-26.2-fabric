@@ -11,6 +11,7 @@ reforge recipes) fails here instead of at runtime.
 """
 
 import json
+import os
 import pathlib
 import re
 import sys
@@ -21,6 +22,10 @@ GENERATED = ROOT / "src/main/generated"
 RESOURCES = ROOT / "src/main/resources"
 CLIENT = ROOT / "src/client"
 NAMESPACES = ("vanillaplus", "minecraft")
+# The Minecraft version the reference index is built from. Read from the
+# environment (the gradle task passes project.minecraft_version) so bumping
+# the version in gradle.properties cannot strand the gate on a stale path.
+MC_VERSION = os.environ.get("MC_VERSION", "26.2")
 
 # Keys whose string values are item ids or "#item-tag" references.
 ITEM_KEYS = {"template", "base", "addition", "ingredient", "ingredients", "input", "fuel", "item", "result"}
@@ -60,8 +65,9 @@ def our_files(*parts):
 class VanillaIndex:
     """Item ids, item tags and data-driven registry keys taken from the 26.2 packs."""
 
-    def __init__(self):
-        cache = pathlib.Path.home() / ".gradle/caches/fabric-loom/26.2"
+    def __init__(self, mc_version):
+        self.version = mc_version
+        cache = pathlib.Path.home() / ".gradle/caches/fabric-loom" / mc_version
         self.available = True
         self.items = set()
         self.tags = set()
@@ -69,8 +75,15 @@ class VanillaIndex:
         server = load_zip(cache / "minecraft-extracted_server.jar")
         client = load_zip(cache / "minecraft-client.jar")
         if server is None or client is None:
+            # A missing pack index must fail the gate, not skip it: the whole
+            # point of the reference checks is to catch the renamed/trimmed
+            # vanilla id that would otherwise only die at runtime (P1-4,
+            # round-12 audit — "checks skipped" once printed RESOURCE_VERIFY_OK).
             self.available = False
-            notes.append(f"vanilla packs missing under {cache}, reference checks skipped")
+            fail(f"VANILLA_PACKS_MISSING no {cache}/minecraft-extracted_server.jar or "
+                 f"minecraft-client.jar; the reference checks cannot run against "
+                 f"MC {mc_version}. Run a gradle build for that version first or "
+                 f"set MC_VERSION.")
             return
         for name in client.namelist():
             if name.startswith("assets/minecraft/items/") and name.endswith(".json"):
@@ -107,7 +120,7 @@ def load_zip(path):
         return None
 
 
-VANILLA = VanillaIndex()
+VANILLA = VanillaIndex(MC_VERSION)
 
 
 def our_item_ids():

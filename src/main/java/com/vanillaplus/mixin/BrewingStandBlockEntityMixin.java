@@ -12,7 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * Unkind alchemy gate for the hopper path: {@code canPlaceItem} is only
  * reached through {@code canPlaceItemThroughFace}, so it covers hoppers while
- * players are handled by {@link BrewingStandIngredientsSlotMixin}.
+ * players are handled by {@link BrewingStandIngredientsSlotMixin}. This path
+ * calls the automation entry point, which never consults the clicker capture
+ * (P2-新1, round-13 audit) — a ThreadLocal leaked by a crashed menu click
+ * cannot authorise a hopper, so automation can never launder an Ominous
+ * Bottle past the advancement.
  */
 @Mixin(BrewingStandBlockEntity.class)
 public class BrewingStandBlockEntityMixin {
@@ -23,7 +27,7 @@ public class BrewingStandBlockEntityMixin {
 		}
 
 		BrewingStandBlockEntity self = (BrewingStandBlockEntity) (Object) this;
-		if (!UnkindAlchemyGate.allowsOminousBottle(self.getLevel(), self.getBlockPos())) {
+		if (!UnkindAlchemyGate.allowsOminousBottleFromAutomation(self.getLevel())) {
 			cir.setReturnValue(false);
 		}
 	}

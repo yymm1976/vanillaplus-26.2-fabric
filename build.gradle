@@ -60,6 +60,10 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// MixinExtras: bundled with fabric-loader at runtime; compile against it
+	// for @WrapOperation/@ModifyExpressionValue (P0-5, round-12 audit).
+	compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-fabric:0.5.4"))
 }
 
 processResources {
@@ -106,6 +110,9 @@ tasks.register('verifyResources', Exec) {
 	group 'verification'
 	description 'Validates VanillaPlus resources and the built jar.'
 	dependsOn 'jar'
+	// The script reads the version so the vanilla-pack index cannot be
+	// stranded on a stale hardcoded path after a Minecraft bump.
+	environment 'MC_VERSION', project.minecraft_version
 	commandLine 'python', file('scripts/verify_resources.py').absolutePath
 	inputs.dir 'scripts'
 	inputs.dir 'src/main/generated'

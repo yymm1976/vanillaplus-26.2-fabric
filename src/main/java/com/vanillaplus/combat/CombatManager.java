@@ -48,14 +48,18 @@ public final class CombatManager {
 
 	public static void init() {
 		UseItemCallback.EVENT.register((player, world, hand) -> {
-			if (!world.isClientSide() && player.getMainHandItem().is(ItemTags.SWORDS) && !player.getMainHandItem().isBroken()) {
-				onUseSword((ServerPlayer) player);
+			if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer
+					&& player.getMainHandItem().is(ItemTags.SWORDS) && !player.getMainHandItem().isBroken()) {
+				onUseSword(serverPlayer);
 			}
 			return InteractionResult.PASS;
 		});
 
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-				clear(handler.getPlayer().getUUID()));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			if (handler.player != null) {
+				clear(handler.player.getUUID());
+			}
+		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
 				clear(oldPlayer.getUUID()));
 	}

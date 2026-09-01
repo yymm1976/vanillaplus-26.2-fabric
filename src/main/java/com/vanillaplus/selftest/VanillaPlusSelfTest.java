@@ -100,6 +100,18 @@ public final class VanillaPlusSelfTest {
 	public static void run(MinecraftServer server) {
 		LOGGER.info("SELFTEST BEGIN {}", VanillaPlusMod.MOD_ID);
 
+		// The scratch write in sweep_web_breaking is the only world write and
+		// it restores what it touched — but only where nothing else stands.
+		// A world that has been opened in-game (player data present, or terrain
+		// generated at the scratch column) is not a scratch area: refuse it
+		// rather than gamble on the restore (P1-5, round-12 audit).
+		if (hasRealPlayState(server)) {
+			LOGGER.error("SELFTEST REFUSED: the loaded world carries real play state "
+					+ "(player data or terrain at the scratch column). Point level-name "
+					+ "at a throwaway world; the self-test would write there.");
+			return;
+		}
+
 		check("items_registered", () -> {
 			int count = 0;
 			for (ResourceKey<net.minecraft.world.item.Item> key : java.util.List.of(
@@ -212,6 +224,25 @@ public final class VanillaPlusSelfTest {
 			expectPotion(server.potionBrewing().mix(ominous, potion(Potions.LEAPING)), ModPotions.GRAVITY_SHIFT);
 			expectPotion(server.potionBrewing().mix(ominous, potion(Potions.LUCK)), ModPotions.EXTREME_LUCK);
 			return "frenzy / lava blood / void cloak / gravity shift / extreme luck";
+		});
+
+		check("ominous_bottle_gate_split", () -> {
+			// Gate wiring (P2-新1, round-13 audit): the automation entry point
+			// must refuse on the server and must never consult the clicker
+			// capture — that is what makes a ThreadLocal leaked by a crashed
+			// menu click harmless. The leaked-capture case itself is covered by
+			// construction (the method body references no capture); what this
+			// pins down is the split itself, so re-merging the two paths fails
+			// here the moment automation starts answering like a click.
+			ServerLevel overworld = server.overworld();
+			that(!com.vanillaplus.alchemy.UnkindAlchemyGate.allowsOminousBottleFromAutomation(overworld),
+					"automation (hoppers) must always be refused on the server");
+			that(!com.vanillaplus.alchemy.UnkindAlchemyGate.allowsOminousBottleFromClick(overworld),
+					"a slot query with no click in progress must be refused");
+			that(com.vanillaplus.alchemy.UnkindAlchemyGate.allowsOminousBottleFromAutomation(null)
+					&& com.vanillaplus.alchemy.UnkindAlchemyGate.allowsOminousBottleFromClick(null),
+					"a null level must answer allowed for client-side prediction");
+			return "automation refused, clicker-less click refused, null level passes through";
 		});
 
 		check("spell_enchantments_exist", () -> {
@@ -752,7 +783,23 @@ public final class VanillaPlusSelfTest {
 					"vulnerability must be a registered effect");
 			that(com.vanillaplus.effect.ResistanceBudget.MAX_GRADE == 4,
 					"the vulnerability cap must equal the highest vanilla resistance grade");
-			return "R4→0.2, R4+V4→1.0, V4→1.8, cap IV";
+			// Peeling wiring (P1-新1, round-12 audit): the redirect's decision is
+			// extracted into resolvedAmplifier so this asserts the branch that a
+			// pure netGrade/multiplier check cannot see — R4+V3 must peel to a
+			// net amplifier of 0 (×0.8, net 1), not the untouched vanilla
+			// instance (which served full R4 = ×0.2 and ignored the peel).
+			that(com.vanillaplus.effect.ResistanceBudget.resolvedAmplifier(4, 3) == 0,
+					"R4+V3 must peel to a net amplifier of 0 (×0.8), not full strength");
+			that(com.vanillaplus.effect.ResistanceBudget.resolvedAmplifier(2, 1) == 0,
+					"R2+V1 must peel to a net amplifier of 0 (×0.8)");
+			that(com.vanillaplus.effect.ResistanceBudget.resolvedAmplifier(4, 4) == -1,
+					"R4+V4 must answer vanilla's no-resistance path (amplifier -1 via the synthetic)");
+			that(com.vanillaplus.effect.ResistanceBudget.resolvedAmplifier(0, 4) == -5,
+					"V4 alone must answer ×1.8, the synthetic amplifier -5");
+			that(com.vanillaplus.effect.ResistanceBudget.resolvedAmplifier(3, 0) == 2
+					&& com.vanillaplus.effect.ResistanceBudget.resolvedAmplifier(3, -1) == 2,
+					"no vulnerability must keep vanilla's own amplifier (grade-1)");
+			return "R4→0.2, R4+V4→1.0, V4→1.8, cap IV, peel R4+V3→amp0(×0.8)";
 		});
 
 		check("wither_blue_skull_curve", () -> {
@@ -770,6 +817,23 @@ public final class VanillaPlusSelfTest {
 			that(Math.abs(com.vanillaplus.wither.WitherCrisisHandler.blueSkullBonusDamage(100.0)
 					- 5.0 * VanillaPlusConfig.witherBlueSkullExtraDamagePer20) < 1e-9,
 					"crisis 100 must pay five full per-20 steps of bonus damage");
+			// Crisis cap (P2-新1, round-12 audit): the bonus clamps at the
+			// configured ceiling so a long-world crisis can never one-shot
+			// through full netherite.
+			double unbounded = Math.ceil(10000.0 / 20.0) * VanillaPlusConfig.witherBlueSkullExtraDamagePer20;
+			that(unbounded > VanillaPlusConfig.witherBlueSkullMaxBonusDamage
+					&& Math.abs(com.vanillaplus.wither.WitherCrisisHandler.blueSkullBonusDamage(10000.0)
+							- VanillaPlusConfig.witherBlueSkullMaxBonusDamage) < 1e-9,
+					"an extreme crisis must clamp the bonus at the configured ceiling");
+			// Single-hit wiring (P1-新2): the constant-folded entity damage is
+			// vanilla's 8.0 plus the clamped live-crisis bonus — 8.0 in a fresh
+			// world, never a swallowed second hit.
+			double expectedNow = 8.0 + com.vanillaplus.wither.WitherCrisisHandler.blueSkullBonusDamage(
+					com.vanillaplus.crisis.CrisisManager.get());
+			that(Math.abs(com.vanillaplus.wither.WitherCrisisHandler.blueSkullEntityDamage()
+					- expectedNow) < 1e-6,
+					"the entity-hit constant must be 8.0 + the clamped live-crisis bonus, got "
+							+ com.vanillaplus.wither.WitherCrisisHandler.blueSkullEntityDamage());
 			that(com.vanillaplus.wither.WitherCrisisHandler.blueSkullVulnerabilityTicks()
 					== (int) Math.round(VanillaPlusConfig.witherBlueSkullVulnerabilitySeconds * 20.0),
 					"the applied vulnerability window must follow its config key");
@@ -830,6 +894,28 @@ public final class VanillaPlusSelfTest {
 
 		LOGGER.info("SELFTEST SUMMARY {} passed, {} failed", passed, failed);
 		LOGGER.info("SELFTEST END");
+	}
+
+	/**
+	 * True when the loaded world is not a throwaway: any player data file means
+	 * the world has been opened in-game, and terrain standing at the scratch
+	 * column of the web check means the restore below could clobber something
+	 * that was not ours.
+	 */
+	private static boolean hasRealPlayState(MinecraftServer server) {
+		for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
+			if (!level.players().isEmpty()) {
+				return true;
+			}
+		}
+		ServerLevel overworld = server.overworld();
+		BlockPos center = new BlockPos(2, 129, 2);
+		for (BlockPos pos : java.util.List.of(center.north(), center.north(4))) {
+			if (!overworld.getBlockState(pos).isAir() && !overworld.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.COBWEB)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static void check(String name, Check body) {

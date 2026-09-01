@@ -35,7 +35,9 @@ public final class ModEffects {
 
 	/**
 	 * Resolved holders are cached: the per-tick paths (frenzy shield checks, void
-	 * cloak sweeps) would otherwise pay two registry lookups per call.
+	 * cloak sweeps) would otherwise pay two registry lookups per call. The cache
+	 * is read from server tick loops and mixin hooks that can fire on any
+	 * thread, so it must be thread safe (P0-2, round-12 audit).
 	 */
 	private static final Map<ResourceKey<MobEffect>, Holder<MobEffect>> HOLDER_CACHE = new ConcurrentHashMap<>();
 

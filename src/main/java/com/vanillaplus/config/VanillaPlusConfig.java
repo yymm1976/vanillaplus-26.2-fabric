@@ -42,6 +42,10 @@ public final class VanillaPlusConfig {
 			// User ruling 2026-08-30: bad luck weakens the treasure multiplier,
 			// and every bad-luck source stacked bottoms out at one half.
 			Map.entry("luckBadLuckFloor", new double[] {0.0, 0.5, 1.0}),
+			// Hard output ceiling for one loot stack regardless of configured
+			// luck (P2-6, round-12 audit): a misconfigured max=100 stacked with
+			// overload 2 would otherwise expand one 64-stack into 12800 items.
+			Map.entry("luckMaxOutputFactor", new double[] {1.0, 8.0, 64.0}),
 
 			Map.entry("trimReachPerPiece", new double[] {0.0, 0.5, 10.0}),
 			Map.entry("trimAttackSpeedPerPiece", new double[] {0.0, 0.10, 10.0}),
@@ -84,6 +88,11 @@ public final class VanillaPlusConfig {
 			Map.entry("witherBlueSkullCrisisPerPoint", new double[] {0.0, 0.005, 0.01}),
 			Map.entry("witherBlueSkullMaxChance", new double[] {0.0, 0.60, 1.0}),
 			Map.entry("witherBlueSkullExtraDamagePer20", new double[] {0.0, 1.0, 10.0}),
+			// Hard ceiling of the crisis bonus on one blue-skull hit (P2-新1,
+			// round-12 audit): an unbounded crisis x per-20 product one-shots
+			// full netherite in a long world. 8.0 means a hit can at most
+			// double vanilla's own 8.0.
+			Map.entry("witherBlueSkullMaxBonusDamage", new double[] {0.0, 8.0, 20.0}),
 			Map.entry("witherBlueSkullVulnerabilitySeconds", new double[] {0.0, 5.0, 15.0}),
 
 			Map.entry("witherChargeIntervalSeconds", new double[] {4.0, 10.0, 30.0}),
@@ -98,6 +107,7 @@ public final class VanillaPlusConfig {
 	public static float luckK;
 	public static float luckMaxMultiplier;
 	public static double luckBadLuckFloor;
+	public static double luckMaxOutputFactor;
 
 	// Functional trims (blueprint section 2.1)
 	public static double trimReachPerPiece;
@@ -147,6 +157,7 @@ public final class VanillaPlusConfig {
 	public static double witherBlueSkullCrisisPerPoint;
 	public static double witherBlueSkullMaxChance;
 	public static double witherBlueSkullExtraDamagePer20;
+	public static double witherBlueSkullMaxBonusDamage;
 	public static double witherBlueSkullVulnerabilitySeconds;
 
 	public static double witherChargeIntervalSeconds;
@@ -226,6 +237,7 @@ public final class VanillaPlusConfig {
 		luckK = floatOf(values, "luckK");
 		luckMaxMultiplier = floatOf(values, "luckMaxMultiplier");
 		luckBadLuckFloor = values.get("luckBadLuckFloor");
+		luckMaxOutputFactor = values.get("luckMaxOutputFactor");
 
 		trimReachPerPiece = values.get("trimReachPerPiece");
 		trimAttackSpeedPerPiece = values.get("trimAttackSpeedPerPiece");
@@ -265,6 +277,7 @@ public final class VanillaPlusConfig {
 		witherBlueSkullCrisisPerPoint = values.get("witherBlueSkullCrisisPerPoint");
 		witherBlueSkullMaxChance = values.get("witherBlueSkullMaxChance");
 		witherBlueSkullExtraDamagePer20 = values.get("witherBlueSkullExtraDamagePer20");
+		witherBlueSkullMaxBonusDamage = values.get("witherBlueSkullMaxBonusDamage");
 		witherBlueSkullVulnerabilitySeconds = values.get("witherBlueSkullVulnerabilitySeconds");
 
 		witherChargeIntervalSeconds = values.get("witherChargeIntervalSeconds");

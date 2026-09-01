@@ -45,6 +45,8 @@ public final class WitherCrisisHandler {
 	private static final double GUARD_SUMMON_RADIUS = 12.0;
 	/** Crisis beyond this summons four leader guards instead of three (user ruling). */
 	private static final double LEADER_GUARD_CRISIS_THRESHOLD = 70.0;
+	/** How far upward a guard spawn column is scanned for free space (P2-新2). */
+	private static final int GUARD_SCAN_HEIGHT = 6;
 
 	// ---------------------------------------------------------------- curves
 
@@ -60,10 +62,14 @@ public final class WitherCrisisHandler {
 
 	/**
 	 * Bonus magic damage for a blue-skull hit: one configured step per full 20
-	 * crisis points (vanilla's blue skull deals a flat 5.0 before this).
+	 * crisis points, clamped so a single hit can never more than double
+	 * vanilla's own 8.0 (P2-新1, round-12 audit: the other crisis curves cap
+	 * out, this one must too — an unbounded crisis × per-20 product one-shots
+	 * full netherite in a long world).
 	 */
 	public static double blueSkullBonusDamage(double crisis) {
-		return Math.floor(crisis / 20.0) * VanillaPlusConfig.witherBlueSkullExtraDamagePer20;
+		double bonus = Math.floor(crisis / 20.0) * VanillaPlusConfig.witherBlueSkullExtraDamagePer20;
+		return Math.min(bonus, VanillaPlusConfig.witherBlueSkullMaxBonusDamage);
 	}
 
 	/**
@@ -95,7 +101,10 @@ public final class WitherCrisisHandler {
 		if (!wither.isAlive()) {
 			// The removal hook lives on tick, not on Entity#remove: a dead wither
 			// still ticks once before discard, and its charge/phase state can be
-			// retired here without an extra injection target.
+			// retired here without an extra injection target. Known leak
+			// (round-12 audit, P3, accepted): a wither removed via /kill
+			// mid-charge or another mod's discard() skips this path and drops
+			// one UUID per map — bounded by the tiny wither population.
 			forget(wither.getUUID());
 			return;
 		}
@@ -136,6 +145,9 @@ public final class WitherCrisisHandler {
 		LivingEntity target = wither.getTarget();
 		// Charging moves the wither, so the world may have moved the target
 		// out of reach mid-dash; the dash itself continues to its budget.
+		// This decrement is the state's only removal point: the re-check that
+		// used to follow impactEntities was an unreachable twin (cleaned
+		// round 12, P3 item 1).
 		if (state.ticksLeft-- <= 0) {
 			CHARGES.remove(wither.getUUID());
 			return;
@@ -151,10 +163,6 @@ public final class WitherCrisisHandler {
 
 		breakBlocksAlong(wither, direction);
 		impactEntities(wither);
-
-		if (state.ticksLeft <= 0) {
-			CHARGES.remove(wither.getUUID());
-		}
 	}
 
 	/**
@@ -219,6 +227,14 @@ public final class WitherCrisisHandler {
 	 * existing {@code forceMakeLeader} path — the same trimmed helmet, aura
 	 * effects and leader-kill crisis credit the goat-horn overload squad uses.
 	 * Crisis at or below 70 summons three guards, above it four.
+	 *
+	 * <p>Spawn placement (P2-新2, round-12 audit): the ring position is only a
+	 * request — the 12-block ring around a tunnelling wither is almost always
+	 * inside rock, and a guard sealed in stone suffocates before it fights.
+	 * Each candidate column is scanned upward for the entity's height in free
+	 * space (with a small upward bias so cave ceilings help rather than
+	 * hinder); failing that the guard scatters around the wither itself, which
+	 * just carved its own pocket.
 	 */
 	private static void summonGuards(WitherBoss wither) {
 		if (!(wither.level() instanceof ServerLevel level)) {
@@ -233,36 +249,101 @@ public final class WitherCrisisHandler {
 			}
 			// Spiral placement so four guards never stack on one spot.
 			double angle = (Math.PI * 2 * i) / count;
-			BlockPos pos = origin.offset(
+			BlockPos ring = origin.offset(
 					(int) Math.round(Math.cos(angle) * GUARD_SUMMON_RADIUS),
 					0,
 					(int) Math.round(Math.sin(angle) * GUARD_SUMMON_RADIUS));
+			BlockPos pos = findFreeSpawnColumn(level, ring, guard);
+			if (pos == null) {
+				// Fallback: the wither's own position, scattered by one block
+				// per guard so a full squad never lands on the same feet.
+				pos = findFreeSpawnColumn(level, origin.offset(i % 3 - 1, 0, i / 3 % 2), guard);
+				if (pos == null) {
+					pos = origin;
+				}
+			}
 			guard.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
 			LeaderHelper.forceMakeLeader(guard, level, i % 3);
 			level.addFreshEntity(guard);
 		}
 	}
 
+	/** Vertical room a guard needs: its own height rounded up. */
+	private static int guardClearance(Monster guard) {
+		return Math.max(1, net.minecraft.util.Mth.ceil(guard.getBbHeight()));
+	}
+
+	/**
+	 * Scans {@code base} upward (and two blocks downward) for the first Y with
+	 * {@code clearance} blocks of head-room and a solid floor, i.e. air at the
+	 * body and feet and something to stand on. Returns null when the column is
+	 * fully sealed.
+	 */
+	private static BlockPos findFreeSpawnColumn(ServerLevel level, BlockPos base, Monster guard) {
+		int clearance = guardClearance(guard);
+		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(base.getX(), base.getY() - 2, base.getZ());
+		BlockPos best = null;
+		for (int dy = 0; dy <= GUARD_SCAN_HEIGHT; dy++) {
+			if (isSpawnableSpot(level, cursor, clearance)) {
+				best = cursor.immutable();
+				// Prefer the lowest workable spot near the requested Y: keep
+				// scanning a little for the original Y before committing.
+				if (cursor.getY() >= base.getY()) {
+					return best;
+				}
+			}
+			cursor.move(0, 1, 0);
+		}
+		return best;
+	}
+
+	private static boolean isSpawnableSpot(ServerLevel level, BlockPos pos, int clearance) {
+		for (int dy = 0; dy < clearance; dy++) {
+			if (!level.getBlockState(pos.above(dy)).getCollisionShape(level, pos.above(dy)).isEmpty()) {
+				return false;
+			}
+		}
+		BlockState floor = level.getBlockState(pos.below());
+		return !floor.getCollisionShape(level, pos.below()).isEmpty();
+	}
+
 	// ------------------------------------------------------- blue skull hits
+
+	/**
+	 * The crisis damage bonus for one blue-skull entity hit, or 0 below the
+	 * threshold. Called from {@code WitherSkullMixin}'s {@code @ModifyConstant}
+	 * on the {@code ldc 8.0f} in {@code onHitEntity} (bytecode: exactly one
+	 * 8.0f site, owner-is-living branch; the 5.0f sites are the owner-dead
+	 * heal and the non-living branch and are left alone).
+	 *
+	 * <p>History (P1-新2, round-12 audit): the bonus used to be a second
+	 * {@code hurtServer} call fired at HEAD, but the same tick's vanilla hit
+	 * collides with the invulnerability window — {@code hurtServer} then only
+	 * settles the {@code amount − lastHurt} overflow, so the bonus was a no-op
+	 * at any reachable crisis and a full replacement of the 8.0 above the
+	 * damage cap. Folding it into the constant settles everything in one hit:
+	 * invulnerability-compatible, difficulty-scaled like vanilla's 8.0, and
+	 * amplified by the freshly-applied 抗性降低 window as intended.
+	 */
+	public static float blueSkullEntityDamage() {
+		double bonus = blueSkullBonusDamage(CrisisManager.get());
+		return (float) (8.0 + bonus);
+	}
 
 	/**
 	 * Called from the skull's entity-hit path before vanilla damage. Bytecode
 	 * note: blue and black skulls deal the same entity damage in 26.2 (8.0
 	 * before difficulty scaling when the owner is alive) — "dangerous" only
-	 * changes ballistics and block breaking. So the crisis bonus and the
-	 * 抗性降低 (user ruling) apply on top of that 8.0, keyed off the skull's
-	 * own {@code isDangerous()} flag.
+	 * changes ballistics and block breaking. The crisis bonus rides the same
+	 * constant via {@code blueSkullEntityDamage}; this hook now only applies
+	 * the short 抗性降低 (user ruling), peeling beacon resistance: the wither
+	 * stays the crisis-side applicator of the same budget the sundering
+	 * potion uses.
 	 */
 	public static void onSkullHit(net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull skull,
 			LivingEntity victim) {
 		if (!skull.isDangerous()) {
 			return;
-		}
-		if (skull.level() instanceof ServerLevel level) {
-			double bonus = blueSkullBonusDamage(CrisisManager.get());
-			if (bonus > 0.0) {
-				victim.hurtServer(level, skull.damageSources().magic(), (float) bonus);
-			}
 		}
 		int ticks = blueSkullVulnerabilityTicks();
 		if (ticks > 0) {
@@ -284,6 +365,11 @@ public final class WitherCrisisHandler {
 	 * mirrored back at its shooter with its original speed, and its owner is
 	 * rewritten to the wither so the returning arrow can neither re-trigger
 	 * this check nor be blocked by the wither's own immunity again.
+	 *
+	 * <p>Reflected slime arrows bouncing off a wall can hit the wither again
+	 * and be reflected again; the round-4 bounce-speed threshold (below 0.15
+	 * returns the arrow to its grounded state) guarantees that ping-pong
+	 * converges, so this is a documented quirk, not a leak.
 	 *
 	 * @return true when the caller must cancel vanilla's hit handling
 	 */

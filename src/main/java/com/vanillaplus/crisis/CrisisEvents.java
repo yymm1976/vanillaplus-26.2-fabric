@@ -53,8 +53,13 @@ public final class CrisisEvents {
 			}
 		});
 
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-				LAST_DIMENSION.remove(handler.player.getUUID()));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			// The player entity is null when a connection is dropped before the
+			// player is set up (login-phase kick, handshake failure).
+			if (handler.player != null) {
+				LAST_DIMENSION.remove(handler.player.getUUID());
+			}
+		});
 
 		ServerLivingEntityEvents.AFTER_DEATH.register((LivingEntity entity, DamageSource source) -> {
 			if (entity.level().isClientSide()) {

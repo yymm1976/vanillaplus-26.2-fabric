@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(DragonFireball.class)
 public class DragonFireballMixin {
-	@Inject(method = "onHit", at = @At("HEAD"))
+	@Inject(method = "onHit", require = 0, at = @At("HEAD"))
 	private void vanillaplus$dragonBreathBuff(HitResult hit, CallbackInfo ci) {
 		DragonFireball self = (DragonFireball) (Object) this;
 		if (!(self.level() instanceof ServerLevel serverLevel)) {

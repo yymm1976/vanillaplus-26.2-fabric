@@ -131,6 +131,13 @@ public final class CauldronHandler {
 		}
 
 		ItemStack refund = refundMaterial(stack);
+		// Nothing to refund means the melt is a pure destruction: refuse with
+		// PASS so the item, the water level and the client's hand animation all
+		// stay untouched (P1-1, round-12 audit).
+		if (experience <= 0 && refund.isEmpty()) {
+			return InteractionResult.PASS;
+		}
+
 		stack.shrink(1);
 		if (experience > 0) {
 			player.giveExperienceLevels(experience);

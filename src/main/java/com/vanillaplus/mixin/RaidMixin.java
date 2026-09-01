@@ -24,7 +24,7 @@ public class RaidMixin {
 	@Unique
 	private boolean vanillaplus$reported = false;
 
-	@Inject(method = "tick", at = @At("HEAD"))
+	@Inject(method = "tick", require = 0, at = @At("HEAD"))
 	private void vanillaplus$reportRaid(ServerLevel level, CallbackInfo ci) {
 		if (vanillaplus$reported) {
 			return;

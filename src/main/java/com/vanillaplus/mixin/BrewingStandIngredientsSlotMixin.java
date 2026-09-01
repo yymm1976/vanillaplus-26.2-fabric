@@ -29,7 +29,7 @@ public class BrewingStandIngredientsSlotMixin {
 		if (!stack.is(Items.OMINOUS_BOTTLE) || !(held instanceof BrewingStandBlockEntity stand)) {
 			return;
 		}
-		if (!UnkindAlchemyGate.allowsOminousBottle(stand.getLevel(), stand.getBlockPos())) {
+		if (!UnkindAlchemyGate.allowsOminousBottleFromClick(stand.getLevel())) {
 			cir.setReturnValue(false);
 		}
 	}

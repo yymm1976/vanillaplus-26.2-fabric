@@ -46,8 +46,13 @@ public final class ExtremeLuckHandler {
 				MARKED.add(handler.getPlayer().getUUID());
 			}
 		});
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-				MARKED.remove(handler.getPlayer().getUUID()));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			// The player entity is null when a connection is dropped before the
+			// player is set up (login-phase kick, handshake failure).
+			if (handler.player != null) {
+				MARKED.remove(handler.player.getUUID());
+			}
+		});
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
 			// The set covers the normal path; the old player's data is still read
 			// so a marker written by any other path can never be lost on respawn.

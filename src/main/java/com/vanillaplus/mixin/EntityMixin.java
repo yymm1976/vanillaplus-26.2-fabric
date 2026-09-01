@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(Entity.class)
 public class EntityMixin {
-	@Inject(method = "thunderHit", at = @At("HEAD"))
+	@Inject(method = "thunderHit", require = 0, at = @At("HEAD"))
 	private void vanillaplus$goatLightning(ServerLevel level, LightningBolt lightning, CallbackInfo ci) {
 		if ((Object) this instanceof Goat goat) {
 			goat.spawnAtLocation(level, new ItemStack(ModItems.RARE_GOAT_HORN));

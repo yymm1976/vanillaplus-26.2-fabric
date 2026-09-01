@@ -37,7 +37,7 @@ public abstract class ItemInHandRendererMixin {
 	@Unique
 	private boolean vanillaplus$enlargedMap;
 
-	@Inject(method = "renderMap", at = @At("HEAD"))
+	@Inject(method = "renderMap", require = 0, at = @At("HEAD"))
 	private void vanillaplus$captureMapStack(PoseStack poseStack,
 			SubmitNodeCollector collector, int light, ItemStack stack, CallbackInfo ci) {
 		vanillaplus$enlargedMap = stack.is(ModItems.LEY_LINE_MAP);
@@ -45,7 +45,7 @@ public abstract class ItemInHandRendererMixin {
 
 	// First PoseStack.scale in renderMap: the 0.38f map-plane scale. The second
 	// (0.0078125f) converts map pixels and is left alone.
-	@Redirect(method = "renderMap", at = @At(value = "INVOKE",
+	@Redirect(method = "renderMap", require = 0, at = @At(value = "INVOKE",
 			target = "Lcom/mojang/blaze3d/vertex/PoseStack;scale(FFF)V", ordinal = 0))
 	private void vanillaplus$scaleMapPlane(PoseStack stack, float x, float y, float z) {
 		if (vanillaplus$enlargedMap && x == VANILLAPLUS$MAP_PLANE_SCALE) {

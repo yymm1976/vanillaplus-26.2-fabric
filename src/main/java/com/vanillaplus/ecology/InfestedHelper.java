@@ -14,9 +14,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
-import java.util.Collections;
 
 /**
  * Infested possession and arthropod web-breaking behaviours.
@@ -31,21 +28,8 @@ public final class InfestedHelper {
 	private InfestedHelper() {
 	}
 
-	private static final Map<Silverfish, Integer> COOLDOWNS = Collections.synchronizedMap(new WeakHashMap<>());
-
-	public static int getCooldown(Silverfish silverfish) {
-		return COOLDOWNS.getOrDefault(silverfish, 0);
-	}
-
-	public static void setCooldown(Silverfish silverfish, int ticks) {
-		COOLDOWNS.put(silverfish, ticks);
-	}
-
 	public static void tryPossess(Silverfish silverfish) {
 		if (silverfish.level().isClientSide()) {
-			return;
-		}
-		if (getCooldown(silverfish) > 0) {
 			return;
 		}
 
@@ -64,8 +48,9 @@ public final class InfestedHelper {
 			}
 		}
 
-		// Try again after 5 seconds.
-		setCooldown(silverfish, 100);
+		// Try again after 5 seconds; the countdown lives on the entity
+		// (SilverfishMixin's unique field), so only the retry write happens here.
+		((com.vanillaplus.mixin.SilverfishMixin) (Object) silverfish).vanillaplus$setPossessCooldown(100);
 	}
 
 	public static void clearInfested(LivingEntity target) {

@@ -28,7 +28,7 @@ public abstract class TrialSpawnerMixin {
 	@Accessor("stateAccessor")
 	abstract TrialSpawner.StateAccessor getStateAccessor();
 
-	@Inject(method = "tickServer", at = @At("HEAD"))
+	@Inject(method = "tickServer", require = 0, at = @At("HEAD"))
 	private void vanillaplus$reportTrial(ServerLevel level, BlockPos pos, boolean ominous, CallbackInfo ci) {
 		if (vanillaplus$reported || getStateAccessor().getState() != TrialSpawnerState.ACTIVE) {
 			return;

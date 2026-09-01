@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(ItemEntity.class)
 public class ItemEntityMixin {
-	@Inject(method = "fireImmune", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "fireImmune", require = 0, at = @At("HEAD"), cancellable = true)
 	private void vanillaplus$fireAspectProtectsNearbyDrops(CallbackInfoReturnable<Boolean> cir) {
 		if (EnchantmentResonance.protectsNearbyDrop((ItemEntity) (Object) this)) {
 			cir.setReturnValue(true);

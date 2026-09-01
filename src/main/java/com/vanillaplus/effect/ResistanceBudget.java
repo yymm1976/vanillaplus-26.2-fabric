@@ -11,7 +11,8 @@ package com.vanillaplus.effect;
  * present, 0 when absent. The net grade is what vanilla's amplifier slot ends
  * up answering: {@code netGrade = resistanceGrade − vulnerabilityGrade}, so
  * vanilla's own formula reproduces every row of the ruling:
- * R4 alone → ×0.2, R4+V4 → ×1.0, V4 alone → ×1.8, R4+V3 → ×0.4.
+ * R4 alone → ×0.2, R4+V4 → ×1.0, V4 alone → ×1.8, R4+V3 → ×0.8 (net 1).
+ * (An earlier comment put ×0.4 on R4+V3 — ×0.4 is net 3, i.e. R4+V1 or R3.)
  */
 public final class ResistanceBudget {
 	private ResistanceBudget() {
@@ -37,6 +38,24 @@ public final class ResistanceBudget {
 	 */
 	public static int amplifierFor(int netGrade) {
 		return netGrade - 1;
+	}
+
+	/**
+	 * The amplifier the {@code getEffect(RESISTANCE)} redirect must hand to
+	 * vanilla when 抗性降低 is present at any grade (P1-新1, round-12 audit).
+	 * Extracted as a pure function so the self-test can assert the mixin's
+	 * wiring decision without a live entity: whenever a vulnerability rides
+	 * along, the answer is the net-grade amplifier — never the untouched
+	 * vanilla instance, which would ignore the peel when resistance still wins
+	 * (netGrade > 0). {@code vulnerabilityGrade < 0} encodes "no vulnerability"
+	 * and passes the vanilla answer through.
+	 */
+	public static int resolvedAmplifier(int resistanceGrade, int vulnerabilityGrade) {
+		if (vulnerabilityGrade < 0) {
+			return amplifierFor(resistanceGrade);
+		}
+		return amplifierFor(netGrade(resistanceGrade,
+				Math.min(vulnerabilityGrade, MAX_GRADE)));
 	}
 
 	/** The incoming-damage multiplier a net grade produces; documented, not applied. */
