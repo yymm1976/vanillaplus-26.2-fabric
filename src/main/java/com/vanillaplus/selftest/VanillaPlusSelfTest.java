@@ -543,6 +543,31 @@ public final class VanillaPlusSelfTest {
 			return "max stack " + clayMax + ", x2 of 10 -> " + split + ", x0.5 of 10 -> 5, NaN survives";
 		});
 
+		check("loot_output_cap_wiring", () -> {
+			// Output-cap wiring (round-13 follow-up): the ceiling lives in the
+			// config SPEC (luckMaxOutputFactor), and the scaler must clamp the
+			// effective factor to it. The blue-skull side asserts its cap; this
+			// is the loot side of the same guarantee. A misconfigured factor
+			// (luck max x overload) far above the ceiling must answer the
+			// ceiling, not the raw product.
+			int count = 8;
+			List<ItemStack> rolled = new ArrayList<>();
+			Consumer<ItemStack> sink = rolled::add;
+			ItemStack stack = new ItemStack(Items.CLAY_BALL, count);
+			double ceiling = VanillaPlusConfig.luckMaxOutputFactor;
+			// Whitelist item, so the luck multiplier and overload both apply.
+			new LootLuckScaler(sink, 1000.0, 1000.0, net.minecraft.util.RandomSource.create(1L)).accept(stack);
+			int total = 0;
+			for (ItemStack out : rolled) {
+				total += out.getCount();
+			}
+			// clamp((1000*1000)) == ceiling -> exactly count * ceiling items.
+			that(Math.abs(total - count * ceiling) < 1e-9,
+					"an extreme factor must clamp to luckMaxOutputFactor=" + ceiling
+							+ " (" + (int) (count * ceiling) + " items), got " + total);
+			return "factor 1e6 clamps to " + ceiling + " -> " + total + " items from " + count;
+		});
+
 		check("overload_reset_markers_round_trip", () -> {
 			BlockPos chest = new BlockPos(10, 64, -30);
 			BlockPos barrel = new BlockPos(-4, 71, 88);
