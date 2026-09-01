@@ -1,9 +1,29 @@
 # VanillaPlus 实现状态
 
-> 最后更新：2026-08-31 第十一轮：蓝图 v0.10「凋灵危机与抗性攻防」实现收口（抗性降低效果 + 碎裂药水链 + 凋灵冲锋/护卫/蓝头曲线）。
-> - `JAVA_HOME='D:\运行环境\jdk-zulu25' ./gradlew build --no-daemon`：✅ `BUILD SUCCESSFUL`（含 `verifyResources` → `RESOURCE_VERIFY_OK`，31 个 Mixin，jar 256 条目）
-> - `JAVA_HOME='D:\运行环境\jdk-zulu25' ./gradlew runServer --no-daemon -PselfTest`：✅ **41 passed / 0 failed**，日志 0 error / 0 exception / 0 Mixin 错误
-> - `JAVA_HOME='D:\运行环境\jdk-zulu25' ./gradlew runClient --no-daemon`：✅ 启动到 `Sound engine started`，0 Mixin 错误（timeout 截断属预期）
+> 最后更新：2026-09-01 第十三轮：第十二轮审查 25 项发现全部修复 + 第十三轮核验通过（含 3 项新发现当日修复）。版本控制已建立（`86860bb`）。
+> - `JAVA_HOME='D:\运行环境\jdk-zulu25' ./gradlew build --no-daemon`：✅ `BUILD SUCCESSFUL`（含 `verifyResources` → `RESOURCE_VERIFY_OK`，32 个 Mixin，jar 258 条目）
+> - `JAVA_HOME='D:\运行环境\jdk-zulu25' ./gradlew runServer --no-daemon -PselfTest`：✅ **42 passed / 0 failed**，日志 0 error / 0 exception / 0 Mixin 错误
+> - `JAVA_HOME='D:\运行环境\jdk-zulu25' ./gradlew runClient --no-daemon`：✅ 启动到 `Sound engine started`，0 Mixin 错误（第十一轮取证；本轮客户端仅 `ItemInHandRendererMixin` 注解加 `require=0`，无行为变更，未重跑）
+
+## 第十二轮审查 + 修复（2026-08-31 审查 / 2026-09-01 修复）
+
+第十二轮全量审查（已归档 `docs/归档审查/全量代码审查报告-2026-08-31-第十二轮.md`）确认前轮 22 项发现全部仍开放，并对 v0.10 增量提出 3 项新发现。25 项全部修复，要点：
+
+- **止血批次**：git 建仓（基线 `d9df6c4`）；`ModEffects.HOLDER_CACHE` → ConcurrentHashMap；`CombatManager` 裸强转改 instanceof；4 处 DISCONNECT 判空（含审查漏记的 `ExtremeLuckHandler`）；炼药锅无返还物时 PASS（不再销毁无附魔装备）；共鸣判断廉价门前置；`server.properties` management secret 已轮换。
+- **v0.10 功能缺陷两项**：抗性降低「部分抵消」分支失效——`LivingEntityMixin` 改为易伤在场时一律返回净等级合成实例，接线决策抽成纯函数 `ResistanceBudget.resolvedAmplifier` 并入自检；蓝头危机度增伤被无敌帧吞——改 `@ModifyConstant` 折叠进 `onHitEntity` 的 8.0f 常量单击结算，增伤按 `witherBlueSkullMaxBonusDamage`（默认 8.0）封顶。
+- **结构性修复**：护卫生成加净空扫描回退链；虚空斗篷每秒大盒扫描删除、改 `MobTargetMixin` 写入点拦截；蠹虫冷却改实体 `@Unique` 字段；纹饰属性变更先 `removeAll` 再重建（顺带修掉方向反转残留 bug）；幸运产出 `luckMaxOutputFactor`（默认 8.0）封顶；自检检测真实游玩状态即整体拒绝；verify_resources 缺失原版包索引硬失败、版本号由 gradle 注入。
+- **Mixin 分级熔断（P0-5，策略性关闭）**：引入 MixinExtras，`AnvilMenuMixin` Redirect → WrapOperation；7 处装饰性注入显式 `require=0`，承重注入保留 fail-fast。
+- **P2-2 带证撤销**：字节码再取证证明 26.2 蛛网减速不走 `getBlockSpeedFactor`，原发现基于错误假设，HEAD 拦截是唯一正确织入点。
+- **P1-2 炼金门**：新增 `MenuClickMixin` + `MenuClickCapture`，门禁改判 `doClick` 捕获的真实点击者，漏斗路径按设计拒绝。
+
+## 第十三轮核验 + 修复（2026-09-01）
+
+以基线提交为锚全量复核第十二轮修复 diff（32 文件），确认 25 项全部关闭；新发现 3 项当日修完（报告 `docs/全量代码审查报告-2026-09-01-第十三轮.md`，含修复回执）：
+
+- **P2-新1**：`MenuClickCapture` ThreadLocal 在 `doClick` 异常时泄漏，可让漏斗读到陈旧点击者绕过进度门禁——门禁拆分为 `allowsOminousBottleFromClick` / `allowsOminousBottleFromAutomation` 两入口，自动化永不读 capture。
+- **P3-新1**：蓝头增伤上限与幸运产出上限两个硬编码常量迁入配置 SPEC（`witherBlueSkullMaxBonusDamage` / `luckMaxOutputFactor`）。
+- **P3-新2**：`MenuClickMixin` javadoc 错误理由更正。
+- 自检 41 → **42**（`ominous_bottle_gate_split`，接线类断言单列条目）；Mixin 31 → **32**（`MenuClickMixin`）；全部变更提交 `86860bb`。
 
 ## 第十一轮：v0.10 凋灵危机与抗性攻防（2026-08-31，设计文档 `docs/设计蓝图增补-v0.10-凋灵危机与抗性攻防.md`）
 
@@ -44,17 +64,11 @@
 按第八轮审查报告逐项修复（详见回执）：
 
 - **【结束了。】金苹果门补自动化半边（I1，Important）**：原版红石合成器 `dispenseFrom` 无玩家、无进度检查，第七轮的菜单门控可被绕过。新增 `CrafterBlockMixin` 拦截 `CrafterBlock.getPotentialResults`——装配结果为附魔金苹果的配方在自动化路径一律拒绝解析；修正第七轮回执"唯一结果计算点"的错误表述。自检 34 → **35**（`enchanted_golden_apple_crafter_gate`）。
+- **金苹果门客户端确定性同步（M1）**：原版在 `slotChangedCraftingGrid` 尾部直接向客户端发送组装结果，门控命中后显式 `menu.broadcastChanges()` 同批发出空槽纠正；刻意不取消原版发送（客户端本地预测合成结果，取消会让幻影苹果失去纠正依据）。
+- **极运标记热路径去 NBT 拷贝（M2）**：26.2 `CustomData` 无免拷贝只读视图，`ExtremeLuckHandler.tick` 改读内存 `MARKED` 镜像（UUID set），持久化标记仅在转变与 JOIN/RESPAWN/DISCONNECT 事件读写；重启后挂账霉运仍照付、死亡搬运语义不变。
 > - `JAVA_HOME='D:\运行环境\jdk-zulu25' ./gradlew runDatagen --no-daemon`：✅ 46 个生成文件（第七轮取证，本轮无 datagen 改动）
 > - `JAVA_HOME='D:\运行环境\jdk-zulu25' ./gradlew runClient --no-daemon`：✅ 启动到 `Sound engine started`，13 个图集全部烘焙完成，0 Mixin 错误、0 模型烘焙失败、0 图集冲突（第七轮取证，本轮无客户端代码改动）
 > 验收结论以 `docs/蓝图验收矩阵.md`（含缺口→Phase 映射与偏差记录）与 `docs/归档审查/`（九轮审查原件与轮次索引）为准。
-
-## 第八轮修复（2026-08-31）
-
-按第八轮审查报告逐项修复（详见回执）：
-
-- **【结束了。】金苹果门补自动化半边（I1，Important）**：原版红石合成器 `dispenseFrom` 无玩家、无进度检查，第七轮的菜单门控可被绕过。新增 `CrafterBlockMixin` 拦截 `CrafterBlock.getPotentialResults`——装配结果为附魔金苹果的配方在自动化路径一律拒绝解析；修正第七轮回执"唯一结果计算点"的错误表述。自检 34 → **35**（`enchanted_golden_apple_crafter_gate`）。
-- **金苹果门客户端确定性同步（M1）**：原版在 `slotChangedCraftingGrid` 尾部直接向客户端发送组装结果，门控命中后显式 `menu.broadcastChanges()` 同批发出空槽纠正；刻意不取消原版发送（客户端本地预测合成结果，取消会让幻影苹果失去纠正依据）。
-- **极运标记热路径去 NBT 拷贝（M2）**：26.2 `CustomData` 无免拷贝只读视图，`ExtremeLuckHandler.tick` 改读内存 `MARKED` 镜像（UUID set），持久化标记仅在转变与 JOIN/RESPAWN/DISCONNECT 事件读写；重启后挂账霉运仍照付、死亡搬运语义不变。
 
 ## 第七轮修复（2026-08-30，继第六轮）
 
