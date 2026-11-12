@@ -1,0 +1,44 @@
+{
+  "parent": "vanillaplus:enchant/motion",
+  "criteria": {
+    "condition_1_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_1_2": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_2": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.enchant.infinity.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:bow"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.enchant.infinity.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1_1"
+    ],
+    [
+      "knowledge",
+      "condition_1_2"
+    ],
+    [
+      "knowledge",
+      "condition_2"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

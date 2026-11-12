@@ -1,0 +1,37 @@
+{
+  "parent": "vanillaplus:abyss/conduit",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_2": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.abyss.temple.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:sponge"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.abyss.temple.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ],
+    [
+      "knowledge",
+      "condition_2"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "vanillaplus:settlement/trade",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.settlement.priest.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "vanillaplus:lost_alchemy_notes"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.settlement.priest.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

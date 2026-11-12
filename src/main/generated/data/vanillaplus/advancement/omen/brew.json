@@ -1,0 +1,37 @@
+{
+  "parent": "vanillaplus:omen/raid",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_2": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.vanillaplus.omen.brew.description"
+    },
+    "icon": {
+      "id": "minecraft:brewing_stand"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.omen.brew.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ],
+    [
+      "knowledge",
+      "condition_2"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

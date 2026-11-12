@@ -1,0 +1,30 @@
+{
+  "parent": "vanillaplus:enchant/root",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.vanillaplus.conversion.cold.description"
+    },
+    "icon": {
+      "id": "minecraft:powder_snow_bucket"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.conversion.cold.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

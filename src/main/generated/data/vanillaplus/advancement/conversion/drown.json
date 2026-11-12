@@ -1,0 +1,30 @@
+{
+  "parent": "vanillaplus:enchant/root",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.vanillaplus.conversion.drown.description"
+    },
+    "icon": {
+      "id": "minecraft:trident"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.conversion.drown.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

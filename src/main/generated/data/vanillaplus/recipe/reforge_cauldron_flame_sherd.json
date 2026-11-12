@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_trim",
+  "template": "vanillaplus:cauldron_flame_sherd",
+  "base": "#vanillaplus:equipment",
+  "addition": "#vanillaplus:reforge_materials",
+  "pattern": "minecraft:flow"
+}

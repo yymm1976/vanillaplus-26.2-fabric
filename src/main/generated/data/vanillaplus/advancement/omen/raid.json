@@ -1,0 +1,30 @@
+{
+  "parent": "vanillaplus:omen/root",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.omen.raid.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:ominous_bottle"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.omen.raid.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

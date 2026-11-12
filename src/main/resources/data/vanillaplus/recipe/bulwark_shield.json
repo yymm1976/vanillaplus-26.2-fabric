@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:shield",
+  "addition": "minecraft:heavy_core",
+  "result": {
+    "id": "vanillaplus:bulwark_shield"
+  }
+}

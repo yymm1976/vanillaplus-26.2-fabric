@@ -1,0 +1,247 @@
+{
+  "parent": "vanillaplus:root",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_10": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_11": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_12": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_13": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_14": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_15": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_16": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_17": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_18": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_19": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_2": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_20": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_21": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_22": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_23": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_24": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_25": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_26": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_27": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_28": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_29": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_30": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_31": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_32": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_4": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_5": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_6": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_7": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_8": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_9": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.finale.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:dragon_breath"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.finale.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ],
+    [
+      "knowledge",
+      "condition_2"
+    ],
+    [
+      "knowledge",
+      "condition_3"
+    ],
+    [
+      "knowledge",
+      "condition_4"
+    ],
+    [
+      "knowledge",
+      "condition_5"
+    ],
+    [
+      "knowledge",
+      "condition_6"
+    ],
+    [
+      "knowledge",
+      "condition_7"
+    ],
+    [
+      "knowledge",
+      "condition_8"
+    ],
+    [
+      "knowledge",
+      "condition_9"
+    ],
+    [
+      "knowledge",
+      "condition_10"
+    ],
+    [
+      "knowledge",
+      "condition_11"
+    ],
+    [
+      "knowledge",
+      "condition_12"
+    ],
+    [
+      "knowledge",
+      "condition_13"
+    ],
+    [
+      "knowledge",
+      "condition_14"
+    ],
+    [
+      "knowledge",
+      "condition_15"
+    ],
+    [
+      "knowledge",
+      "condition_16"
+    ],
+    [
+      "knowledge",
+      "condition_17"
+    ],
+    [
+      "knowledge",
+      "condition_18"
+    ],
+    [
+      "knowledge",
+      "condition_19"
+    ],
+    [
+      "knowledge",
+      "condition_20"
+    ],
+    [
+      "knowledge",
+      "condition_21"
+    ],
+    [
+      "knowledge",
+      "condition_22"
+    ],
+    [
+      "knowledge",
+      "condition_23"
+    ],
+    [
+      "knowledge",
+      "condition_24"
+    ],
+    [
+      "knowledge",
+      "condition_25"
+    ],
+    [
+      "knowledge",
+      "condition_26"
+    ],
+    [
+      "knowledge",
+      "condition_27"
+    ],
+    [
+      "knowledge",
+      "condition_28"
+    ],
+    [
+      "knowledge",
+      "condition_29"
+    ],
+    [
+      "knowledge",
+      "condition_30"
+    ],
+    [
+      "knowledge",
+      "condition_31"
+    ],
+    [
+      "knowledge",
+      "condition_32"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

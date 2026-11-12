@@ -1,0 +1,30 @@
+{
+  "parent": "vanillaplus:omen/root",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.omen.dragon.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:dragon_egg"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.omen.dragon.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

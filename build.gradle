@@ -1,0 +1,155 @@
+import org.gradle.api.file.DuplicatesStrategy
+
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+repositories {
+	flatDir { dirs 'libs' }
+	// Add repositories to retrieve artifacts from in here.
+	// You should only use this when depending on other mods because
+	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
+	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
+	// for more information about repositories.
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"vanillaplus" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
+	// Opens MenuScreens.register and ScreenConstructor, private in 26.2, for
+	// the fletching bench screen (round-15). Client-only entries, so it must
+	// sit on both source sets' shared resources (main) — loom applies AWs per
+	// source set; the client set inherits the main one in split envs.
+	accessWidenerPath = file("src/main/resources/vanillaplus.accesswidener")
+
+	runs {
+		datagen {
+			inherit client
+			name "Data Generation"
+			vmArg "-Dfabric-api.datagen"
+			vmArg "-Dfabric-api.datagen.modid=vanillaplus"
+			vmArg "-Dfabric-api.datagen.output-dir=${file("src/main/generated")}"
+			ideConfigGenerated = true
+		}
+
+		// ./gradlew runServer -PselfTest boots the dedicated server with the
+		// blueprint checks on; VanillaPlusSelfTest logs one line per
+		// check and halts the server afterwards.
+		if (project.hasProperty('selfTest')) {
+			server {
+				vmArg "-Dvanillaplus.selftest=true"
+				// Configure Loom's run directory, which overrides JavaExec.workingDir.
+				runDir "build/selftest"
+			}
+		}
+	}
+}
+
+sourceSets {
+	main {
+		resources {
+			srcDir "src/main/generated"
+			exclude "**/.cache/**"
+		}
+	}
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// MixinExtras: bundled with fabric-loader at runtime; compile against it
+	// for @WrapOperation/@ModifyExpressionValue (P0-5, round-12 audit).
+	compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-fabric:0.5.4"))
+
+	// The required parry animation ships with its existing local runtime.
+	implementation "local:player-animation-library:1.2.6+mc.26.2"
+	include "local:player-animation-library:1.2.6+mc.26.2"
+}
+
+processResources {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	// If you remove this line, sources will not be generated.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(Jar).configureEach {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}
+
+// Resource integrity gate (task book 3.3.6): item/model/lang coverage,
+// registry references, mixin declarations and jar structure. Runs after jar so
+// the jar checks inspect the artifact that actually ships.
+tasks.register('verifyResources', Exec) {
+	group 'verification'
+	description 'Validates VanillaPlus resources and the built jar.'
+	dependsOn 'jar'
+	// The script reads the version so the vanilla-pack index cannot be
+	// stranded on a stale hardcoded path after a Minecraft bump.
+	environment 'MC_VERSION', project.minecraft_version
+	commandLine 'python', file('scripts/verify_resources.py').absolutePath
+	inputs.dir 'scripts'
+	inputs.dir 'src/main/generated'
+	inputs.dir 'src/main/resources'
+	outputs.upToDateWhen { false }
+}
+
+tasks.named('build') {
+	dependsOn 'verifyResources'
+}
+
+// configure the maven publication
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+	}
+}

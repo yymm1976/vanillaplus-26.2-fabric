@@ -1,0 +1,30 @@
+{
+  "parent": "vanillaplus:craft/root",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.craft.strip.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "vanillaplus:sword_book_sherd"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.craft.strip.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

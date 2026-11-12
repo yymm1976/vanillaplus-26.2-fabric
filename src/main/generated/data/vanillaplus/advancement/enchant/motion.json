@@ -1,0 +1,31 @@
+{
+  "parent": "vanillaplus:enchant/root",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.vanillaplus.enchant.motion.description"
+    },
+    "icon": {
+      "id": "minecraft:wind_charge"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.vanillaplus.enchant.motion.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

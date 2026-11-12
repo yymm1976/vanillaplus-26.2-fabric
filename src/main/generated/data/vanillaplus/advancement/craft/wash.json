@@ -1,0 +1,30 @@
+{
+  "parent": "vanillaplus:craft/root",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.craft.wash.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "vanillaplus:cauldron_flame_sherd"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.craft.wash.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

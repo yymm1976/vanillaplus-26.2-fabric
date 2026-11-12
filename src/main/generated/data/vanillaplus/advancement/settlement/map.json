@@ -1,0 +1,51 @@
+{
+  "parent": "vanillaplus:settlement/trade",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_2_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_2_2": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_2_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.settlement.map.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "vanillaplus:ley_line_map"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.settlement.map.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ],
+    [
+      "knowledge",
+      "condition_2_1"
+    ],
+    [
+      "knowledge",
+      "condition_2_2"
+    ],
+    [
+      "knowledge",
+      "condition_2_3"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

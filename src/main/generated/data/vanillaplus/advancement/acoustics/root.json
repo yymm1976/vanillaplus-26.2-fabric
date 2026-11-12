@@ -1,0 +1,28 @@
+{
+  "parent": "vanillaplus:root",
+  "criteria": {
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.vanillaplus.acoustics.root.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:goat_horn"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.vanillaplus.acoustics.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

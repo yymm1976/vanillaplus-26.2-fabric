@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:honeycomb",
+    "minecraft:torch"
+  ],
+  "result": {
+    "id": "vanillaplus:waterproof_torch",
+    "count": 1
+  }
+}

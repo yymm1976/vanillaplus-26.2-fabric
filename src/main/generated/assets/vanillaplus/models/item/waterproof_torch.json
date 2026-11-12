@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/torch",
+  "textures": {
+    "torch": "vanillaplus:block/waterproof_torch"
+  }
+}

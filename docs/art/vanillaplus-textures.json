@@ -1,0 +1,588 @@
+{
+  "namespace": "vanillaplus",
+  "minecraft_version": "26.2",
+  "generation_workspace": "C:\\Users\\杨铭\\Desktop\\开发项目\\网页\\minecraft-texture-generator\\artifacts\\mod-textures\\vanillaplus",
+  "model": "agnes-image-2.1-flash",
+  "textures": [
+    {
+      "id": "amethyst_arrow",
+      "name": "紫水晶箭",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\item\\amethyst_arrow.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 10,
+      "materials": [
+        "warm brown wooden shaft",
+        "purple amethyst crystal tip",
+        "warm cream feather fletching"
+      ],
+      "generation": {
+        "id": "amethyst_arrow",
+        "name": "紫水晶箭",
+        "reference": "blueprints\\amethyst_arrow.png",
+        "materials": [
+          "warm brown wooden shaft",
+          "purple amethyst crystal tip",
+          "warm cream feather fletching"
+        ],
+        "description": "A single slim diagonal arrow with an amethyst tip, warm wooden shaft and cream feathers, crisp bright highlights, colorful shadows, tip pointing upper-right, tail lower-left. No full-size ingredient pasted over the arrow.",
+        "kind": "item",
+        "lighting": "blueprints\\amethyst_arrow_lighting.png",
+        "raw": "raw\\amethyst_arrow_1.png",
+        "output": "renders\\amethyst_arrow_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 0.0,
+          "transform": "rotate_180",
+          "silhouette_iou": 0.6665,
+          "template_coverage": 0.7422,
+          "aspect_stretch": 1.0292,
+          "filled_pixel_fraction": 0.1743,
+          "visible_colors": 10,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "requested_material_fallback",
+            "part_2": "source_part"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": true
+        }
+      }
+    },
+    {
+      "id": "slime_arrow",
+      "name": "黏液箭",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\item\\slime_arrow.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 10,
+      "materials": [
+        "warm brown wooden shaft",
+        "green slime-coated tip",
+        "warm cream feather fletching"
+      ],
+      "generation": {
+        "id": "slime_arrow",
+        "name": "黏液箭",
+        "reference": "blueprints\\slime_arrow.png",
+        "materials": [
+          "warm brown wooden shaft",
+          "green slime-coated tip",
+          "warm cream feather fletching"
+        ],
+        "description": "A single slim diagonal arrow with a small green slime-coated tip, warm wooden shaft and cream feathers, crisp bright highlights, colorful shadows, tip pointing upper-right, tail lower-left. No full-size ingredient pasted over the arrow.",
+        "kind": "item",
+        "raw": "raw\\slime_arrow_2.png",
+        "output": "renders\\slime_arrow_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 0.0,
+          "transform": "rotate_180",
+          "silhouette_iou": 0.5295,
+          "template_coverage": 0.5713,
+          "aspect_stretch": 1.0193,
+          "filled_pixel_fraction": 0.3333,
+          "visible_colors": 10,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "requested_material_fallback",
+            "part_2": "source_part"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": false
+        }
+      }
+    },
+    {
+      "id": "torch_arrow",
+      "name": "火把箭",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\item\\torch_arrow.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 10,
+      "materials": [
+        "warm brown wooden shaft",
+        "orange fire torch tip",
+        "warm cream feather fletching"
+      ],
+      "generation": {
+        "id": "torch_arrow",
+        "name": "火把箭",
+        "reference": "blueprints\\torch_arrow.png",
+        "materials": [
+          "warm brown wooden shaft",
+          "orange fire torch tip",
+          "warm cream feather fletching"
+        ],
+        "description": "A single slim diagonal arrow with a tiny orange torch tip, warm wooden shaft and cream feathers, crisp bright highlights, colorful shadows, tip pointing upper-right, tail lower-left. No full-size ingredient pasted over the arrow.",
+        "kind": "item",
+        "lighting": "blueprints\\torch_arrow_lighting.png",
+        "raw": "raw\\torch_arrow_2.png",
+        "output": "renders\\torch_arrow_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 0.0,
+          "transform": "original",
+          "silhouette_iou": 0.4322,
+          "template_coverage": 0.4663,
+          "aspect_stretch": 1.0203,
+          "filled_pixel_fraction": 0.4455,
+          "visible_colors": 10,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "source_part",
+            "part_2": "source_part"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": true
+        }
+      }
+    },
+    {
+      "id": "wind_burst_arrow",
+      "name": "风爆箭",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\item\\wind_burst_arrow.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 10,
+      "materials": [
+        "warm brown wooden shaft",
+        "white wind charge tip",
+        "warm cream feather fletching"
+      ],
+      "generation": {
+        "id": "wind_burst_arrow",
+        "name": "风爆箭",
+        "reference": "blueprints\\wind_burst_arrow.png",
+        "materials": [
+          "warm brown wooden shaft",
+          "white wind charge tip",
+          "warm cream feather fletching"
+        ],
+        "description": "A single slim diagonal arrow with a white wind-charge tip and faint cyan highlights, warm wooden shaft and cream feathers, crisp bright highlights, colorful shadows, tip pointing upper-right, tail lower-left. No full-size ingredient pasted over the arrow.",
+        "kind": "item",
+        "raw": "raw\\wind_burst_arrow_2.png",
+        "output": "renders\\wind_burst_arrow_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 0.0,
+          "transform": "original",
+          "silhouette_iou": 0.5694,
+          "template_coverage": 0.6493,
+          "aspect_stretch": 1.044,
+          "filled_pixel_fraction": 0.2714,
+          "visible_colors": 10,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "source_part",
+            "part_2": "source_part"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": false
+        }
+      }
+    },
+    {
+      "id": "ley_line_map",
+      "name": "地脉地图",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\item\\ley_line_map.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 6,
+      "materials": [
+        "cream parchment",
+        "warm cream parchment edge",
+        "teal ley-line ink",
+        "gold waypoint dots"
+      ],
+      "generation": {
+        "id": "ley_line_map",
+        "name": "地脉地图",
+        "reference": "blueprints\\ley_line_map.png",
+        "materials": [
+          "cream parchment",
+          "warm cream parchment edge",
+          "teal ley-line ink",
+          "gold waypoint dots"
+        ],
+        "description": "A cream parchment map with a restrained teal route and three gold waypoints, warm worn edges. No writing or letters.",
+        "kind": "item",
+        "raw": "raw\\ley_line_map_1.png",
+        "output": "renders\\ley_line_map_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 0.0,
+          "transform": "original",
+          "silhouette_iou": 1.0,
+          "template_coverage": 1.0,
+          "aspect_stretch": 1.0026,
+          "filled_pixel_fraction": 0.0,
+          "visible_colors": 6,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "source_part",
+            "part_2": "source_part",
+            "part_3": "source_part"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": false
+        }
+      }
+    },
+    {
+      "id": "lost_alchemy_notes",
+      "name": "失传炼金笔记",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\item\\lost_alchemy_notes.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "materials": [
+        "dark brown leather cover",
+        "cream paper pages",
+        "gold clasp",
+        "teal alchemy bottle emblem"
+      ],
+      "generation": {
+        "id": "lost_alchemy_notes",
+        "name": "失传炼金笔记",
+        "reference": "blueprints\\lost_alchemy_notes.png",
+        "materials": [
+          "dark brown leather cover",
+          "cream paper pages",
+          "gold clasp",
+          "teal alchemy bottle emblem"
+        ],
+        "description": "An old leather alchemy notebook, cream pages, small gold clasp on right, tiny teal potion emblem on the cover. No letters.",
+        "kind": "item",
+        "raw": "raw\\lost_alchemy_notes_1.png",
+        "output": "renders\\lost_alchemy_notes_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 5.0,
+          "transform": "original",
+          "silhouette_iou": 0.8131,
+          "template_coverage": 0.9417,
+          "aspect_stretch": 1.4648,
+          "filled_pixel_fraction": 0.0382,
+          "visible_colors": 9,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "source_part",
+            "part_2": "source_part",
+            "part_3": "source_part"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": false
+        }
+      }
+    },
+    {
+      "id": "cauldron_flame_sherd",
+      "name": "炼药锅火焰陶片",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\item\\cauldron_flame_sherd.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 6,
+      "materials": [
+        "copper terracotta shard",
+        "dark gray carved cauldron motif",
+        "orange flame carving"
+      ],
+      "generation": {
+        "id": "cauldron_flame_sherd",
+        "name": "炼药锅火焰陶片",
+        "reference": "blueprints\\cauldron_flame_sherd.png",
+        "materials": [
+          "copper terracotta shard",
+          "dark gray carved cauldron motif",
+          "orange flame carving"
+        ],
+        "description": "A warm terracotta pottery sherd carved with a small cauldron and an orange flame below it. Preserve both tiny motifs.",
+        "kind": "item",
+        "raw": "raw\\cauldron_flame_sherd_2.png",
+        "output": "renders\\cauldron_flame_sherd_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 0.0,
+          "transform": "original",
+          "silhouette_iou": 0.7864,
+          "template_coverage": 0.8469,
+          "aspect_stretch": 1.2594,
+          "filled_pixel_fraction": 0.1354,
+          "visible_colors": 6,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "source_part",
+            "part_2": "source_part"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": false
+        }
+      }
+    },
+    {
+      "id": "sword_book_sherd",
+      "name": "剑与书陶片",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\item\\sword_book_sherd.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 5,
+      "materials": [
+        "copper terracotta shard",
+        "dark gray carved sword and book motif"
+      ],
+      "generation": {
+        "id": "sword_book_sherd",
+        "name": "剑与书陶片",
+        "reference": "blueprints\\sword_book_sherd.png",
+        "materials": [
+          "copper terracotta shard",
+          "dark gray carved sword and book motif"
+        ],
+        "description": "A warm terracotta pottery sherd carved with a tiny diagonal sword above an open book. Preserve both tiny motifs.",
+        "kind": "item",
+        "raw": "raw\\sword_book_sherd_2.png",
+        "output": "renders\\sword_book_sherd_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 0.0,
+          "transform": "mirror",
+          "silhouette_iou": 0.6757,
+          "template_coverage": 0.7138,
+          "aspect_stretch": 1.2173,
+          "filled_pixel_fraction": 0.2508,
+          "visible_colors": 5,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "source_part"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": false
+        }
+      }
+    },
+    {
+      "id": "rare_goat_horn",
+      "name": "稀有尖叫羊角",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\item\\rare_goat_horn.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 6,
+      "materials": [
+        "ivory horn",
+        "teal resonance band",
+        "pale blue lightning rune"
+      ],
+      "generation": {
+        "id": "rare_goat_horn",
+        "name": "稀有尖叫羊角",
+        "reference": "blueprints\\rare_goat_horn.png",
+        "materials": [
+          "ivory horn",
+          "teal resonance band",
+          "pale blue lightning rune"
+        ],
+        "description": "A natural curved ivory goat horn, teal resonance band around the mouthpiece, small pale blue lightning marks. No echo shard pasted over it.",
+        "kind": "item",
+        "raw": "raw\\rare_goat_horn_1.png",
+        "output": "renders\\rare_goat_horn_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 11.49,
+          "transform": "original",
+          "silhouette_iou": 0.7349,
+          "template_coverage": 0.7868,
+          "aspect_stretch": 1.0388,
+          "filled_pixel_fraction": 0.1528,
+          "visible_colors": 6,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "source_part",
+            "part_2": "source_part"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": false
+        }
+      }
+    },
+    {
+      "id": "bulwark_shield",
+      "name": "壁垒重盾",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\item\\bulwark_shield.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 10,
+      "materials": [
+        "silver steel rim",
+        "dark gray iron plate",
+        "teal heavy-core inlay",
+        "silver rivets"
+      ],
+      "generation": {
+        "id": "bulwark_shield",
+        "name": "壁垒重盾",
+        "reference": "blueprints\\bulwark_shield.png",
+        "materials": [
+          "silver steel rim",
+          "dark gray iron plate",
+          "teal heavy-core inlay",
+          "silver rivets"
+        ],
+        "description": "A stout upright heavy shield, silver steel rim, dark iron plate, compact square teal heavy-core inlay and four silver rivets. Symmetrical, no sword emblem.",
+        "kind": "item",
+        "raw": "raw\\bulwark_shield_2.png",
+        "output": "renders\\bulwark_shield_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 0.0,
+          "transform": "original",
+          "silhouette_iou": 0.926,
+          "template_coverage": 0.9641,
+          "aspect_stretch": 1.4114,
+          "filled_pixel_fraction": 0.0326,
+          "visible_colors": 10,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "source_part",
+            "part_2": "source_part",
+            "part_3": "requested_material_fallback"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": false
+        }
+      }
+    },
+    {
+      "id": "waterproof_torch",
+      "name": "防水火把",
+      "path": "src\\main\\resources\\assets\\vanillaplus\\textures\\block\\waterproof_torch.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 7,
+      "materials": [
+        "brown wooden torch stem",
+        "gold beeswax wrap",
+        "blue waterproof flame"
+      ],
+      "generation": {
+        "id": "waterproof_torch",
+        "name": "防水火把",
+        "reference": "blueprints\\waterproof_torch.png",
+        "materials": [
+          "brown wooden torch stem",
+          "gold beeswax wrap",
+          "blue waterproof flame"
+        ],
+        "description": "A narrow upright wooden torch with golden beeswax sealing around the top and a tiny cyan-blue flame. Only two pixels wide, preserve reference UV placement.",
+        "kind": "block",
+        "raw": "raw\\waterproof_torch_2.png",
+        "output": "renders\\waterproof_torch_final.png",
+        "processing": {
+          "alignment": "template",
+          "rotation": 0.0,
+          "transform": "original",
+          "silhouette_iou": 0.6227,
+          "template_coverage": 0.6227,
+          "aspect_stretch": 0.7722,
+          "filled_pixel_fraction": 0.2344,
+          "visible_colors": 7,
+          "structure_applied": true,
+          "logical_grid": [
+            16,
+            16
+          ],
+          "part_materials": {
+            "part_0": "source_part",
+            "part_1": "source_part",
+            "part_2": "source_part"
+          },
+          "material_palette": "material_hue_chroma_and_spatial_lighting",
+          "shade_style": "clean",
+          "explicit_lighting": false
+        }
+      }
+    }
+  ]
+}

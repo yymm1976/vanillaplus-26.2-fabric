@@ -1,0 +1,37 @@
+{
+  "parent": "vanillaplus:enchant/book",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_2": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.enchant.read.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:enchanting_table"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.enchant.read.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ],
+    [
+      "knowledge",
+      "condition_2"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

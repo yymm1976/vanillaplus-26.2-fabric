@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
+    "description": {
+      "translate": "advancements.vanillaplus.root.description"
+    },
+    "icon": {
+      "id": "minecraft:knowledge_book"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.vanillaplus.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

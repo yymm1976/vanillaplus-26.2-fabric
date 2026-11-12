@@ -1,0 +1,32 @@
+{
+  "parent": "vanillaplus:conversion/cold",
+  "criteria": {
+    "condition_1_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.vanillaplus.enchant.element.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:splash_potion"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.vanillaplus.enchant.element.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

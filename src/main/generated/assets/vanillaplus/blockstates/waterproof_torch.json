@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "facing=down": { "model": "vanillaplus:block/waterproof_torch" },
+    "facing=up": {
+      "model": "vanillaplus:block/waterproof_torch"
+    },
+    "facing=east": {
+      "model": "vanillaplus:block/waterproof_wall_torch",
+      "y": 0
+    },
+    "facing=south": {
+      "model": "vanillaplus:block/waterproof_wall_torch",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "vanillaplus:block/waterproof_wall_torch",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "vanillaplus:block/waterproof_wall_torch",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "vanillaplus",
+	"version": "${version}",
+	"name": "VanillaPlus",
+	"description": "Minecraft 26.2 Vanilla+ 整合包 Fabric 模组：补全原版缺失关系，实现纹饰构筑、战斗、炼金、生态与高阶系统。",
+	"authors": [
+		"VanillaPlus Team"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/vanillaplus/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.vanillaplus.VanillaPlusMod"
+		],
+		"client": [
+			"com.vanillaplus.client.VanillaPlusModClient"
+		],
+		"fabric-datagen": [
+			"com.vanillaplus.datagen.VanillaPlusDataGenerator"
+		]
+	},
+	"accessWidener": "vanillaplus.accesswidener",
+	"mixins": [
+		"vanillaplus.mixins.json",
+		{
+			"config": "vanillaplus.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"player_animation_library": ">=1.2.6"
+	}
+}

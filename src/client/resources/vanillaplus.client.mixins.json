@@ -1,0 +1,20 @@
+{
+	"required": true,
+	"package": "com.vanillaplus.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AdvancementTabAccessor",
+		"AdvancementsScreenAccessor",
+		"AdvancementsScreenMixin",
+		"AdvancementWidgetAccessor",
+		"AdvancementWidgetMixin",
+		"GrindstoneScreenMixin",
+		"ItemInHandRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

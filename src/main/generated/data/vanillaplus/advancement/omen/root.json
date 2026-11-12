@@ -1,0 +1,28 @@
+{
+  "parent": "vanillaplus:root",
+  "criteria": {
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.vanillaplus.omen.root.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:ominous_bottle"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.vanillaplus.omen.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "vanillaplus:settlement/trade",
+  "criteria": {
+    "condition_1_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.settlement.master.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:villager_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.settlement.master.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

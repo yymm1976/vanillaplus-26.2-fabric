@@ -1,0 +1,28 @@
+{
+  "parent": "vanillaplus:root",
+  "criteria": {
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.vanillaplus.enchant.root.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:enchanting_table"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.vanillaplus.enchant.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

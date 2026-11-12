@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_trim",
+  "template": "vanillaplus:sword_book_sherd",
+  "base": "#vanillaplus:equipment",
+  "addition": "#vanillaplus:reforge_materials",
+  "pattern": "minecraft:spire"
+}

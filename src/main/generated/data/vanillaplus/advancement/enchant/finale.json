@@ -1,0 +1,58 @@
+{
+  "parent": "vanillaplus:enchant/root",
+  "criteria": {
+    "condition_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_2": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_4": {
+      "trigger": "minecraft:impossible"
+    },
+    "condition_5": {
+      "trigger": "minecraft:impossible"
+    },
+    "knowledge": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vanillaplus.enchant.finale.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "minecraft:knowledge_book"
+    },
+    "title": {
+      "translate": "advancements.vanillaplus.enchant.finale.title"
+    }
+  },
+  "requirements": [
+    [
+      "knowledge",
+      "condition_1"
+    ],
+    [
+      "knowledge",
+      "condition_2"
+    ],
+    [
+      "knowledge",
+      "condition_3"
+    ],
+    [
+      "knowledge",
+      "condition_4"
+    ],
+    [
+      "knowledge",
+      "condition_5"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
