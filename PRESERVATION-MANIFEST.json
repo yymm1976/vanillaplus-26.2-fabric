@@ -7097,192 +7097,284 @@
     {
       "group": "26.2fabric",
       "path": ".gradle/9.5.1/checksums/checksums.lock",
-      "bytes": 17
+      "bytes": 17,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/9.5.1/checksums/md5-checksums.bin",
-      "bytes": 27847
+      "bytes": 27847,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/9.5.1/checksums/sha1-checksums.bin",
-      "bytes": 71303
+      "bytes": 71303,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/9.5.1/executionHistory/executionHistory.bin",
-      "bytes": 3564695
+      "bytes": 3564695,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/9.5.1/executionHistory/executionHistory.lock",
-      "bytes": 17
+      "bytes": 17,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/9.5.1/fileChanges/last-build.bin",
-      "bytes": 1
+      "bytes": 1,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/9.5.1/fileHashes/fileHashes.bin",
-      "bytes": 128433
+      "bytes": 128433,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/9.5.1/fileHashes/fileHashes.lock",
-      "bytes": 17
+      "bytes": 17,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/9.5.1/fileHashes/resourceHashesCache.bin",
-      "bytes": 193605
+      "bytes": 193605,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/9.5.1/gc.properties",
-      "bytes": 0
+      "bytes": 0,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/buildOutputCleanup/buildOutputCleanup.lock",
-      "bytes": 17
+      "bytes": 17,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/buildOutputCleanup/cache.properties",
-      "bytes": 53
+      "bytes": 53,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/buildOutputCleanup/outputFiles.bin",
-      "bytes": 19865
+      "bytes": 19865,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/file-system.probe",
-      "bytes": 8
+      "bytes": 8,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/launch.cfg",
-      "bytes": 1087
+      "bytes": 1087,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/log4j.xml",
-      "bytes": 3470
+      "bytes": 3470,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-043a8b3edf/26.2/minecraft-clientOnly-043a8b3edf-26.2.jar",
-      "bytes": 13396620
+      "bytes": 13396620,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-043a8b3edf/26.2/minecraft-clientOnly-043a8b3edf-26.2.jar.backup",
-      "bytes": 13396620
+      "bytes": 13396620,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-043a8b3edf/26.2/minecraft-clientOnly-043a8b3edf-26.2.pom",
-      "bytes": 411
+      "bytes": 411,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-9713bc332e/26.2/minecraft-clientOnly-9713bc332e-26.2.jar",
-      "bytes": 13396404
+      "bytes": 13396404,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-9713bc332e/26.2/minecraft-clientOnly-9713bc332e-26.2.jar.backup",
-      "bytes": 13396404
+      "bytes": 13396404,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-9713bc332e/26.2/minecraft-clientOnly-9713bc332e-26.2.pom",
-      "bytes": 411
+      "bytes": 411,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-f85753292a/26.2/minecraft-clientOnly-f85753292a-26.2.jar",
-      "bytes": 13396620
+      "bytes": 13396620,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-f85753292a/26.2/minecraft-clientOnly-f85753292a-26.2.jar.backup",
-      "bytes": 13396620
+      "bytes": 13396620,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-f85753292a/26.2/minecraft-clientOnly-f85753292a-26.2.pom",
-      "bytes": 411
+      "bytes": 411,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-043a8b3edf/26.2/minecraft-common-043a8b3edf-26.2.jar",
-      "bytes": 23905512
+      "bytes": 23905512,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-043a8b3edf/26.2/minecraft-common-043a8b3edf-26.2.jar.backup",
-      "bytes": 23905512
+      "bytes": 23905512,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-043a8b3edf/26.2/minecraft-common-043a8b3edf-26.2.pom",
-      "bytes": 407
+      "bytes": 407,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-9713bc332e/26.2/minecraft-common-9713bc332e-26.2.jar",
-      "bytes": 23905515
+      "bytes": 23905515,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-9713bc332e/26.2/minecraft-common-9713bc332e-26.2.jar.backup",
-      "bytes": 23905515
+      "bytes": 23905515,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-9713bc332e/26.2/minecraft-common-9713bc332e-26.2.pom",
-      "bytes": 407
+      "bytes": 407,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-a791d61a15/26.2/minecraft-common-a791d61a15-26.2.pom",
-      "bytes": 407
+      "bytes": 407,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-f85753292a/26.2/minecraft-common-f85753292a-26.2.jar",
-      "bytes": 23905512
+      "bytes": 23905512,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-f85753292a/26.2/minecraft-common-f85753292a-26.2.jar.backup",
-      "bytes": 23905512
+      "bytes": 23905512,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-f85753292a/26.2/minecraft-common-f85753292a-26.2.pom",
-      "bytes": 407
+      "bytes": 407,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/source_mappings/043a8b3edfaac5069f9c7e966e5106ff5e079982.tiny",
-      "bytes": 160187
+      "bytes": 160187,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/loom-cache/source_mappings/empty.tiny",
-      "bytes": 18
+      "bytes": 18,
+      "matchesSecretName": false
     },
     {
       "group": "26.2fabric",
       "path": ".gradle/vcs-1/gc.properties",
-      "bytes": 0
+      "bytes": 0,
+      "matchesSecretName": false
+    },
+    {
+      "group": "26.2fabric",
+      "path": "src/main/generated/.cache/07c3f5c1a2bf054c4d0b789bd25446c3e2059cf3",
+      "bytes": 190,
+      "matchesSecretName": false
+    },
+    {
+      "group": "26.2fabric",
+      "path": "src/main/generated/.cache/2a76456a63c66ef9671ebc61f996efc23ed87268",
+      "bytes": 3202,
+      "matchesSecretName": false
+    },
+    {
+      "group": "26.2fabric",
+      "path": "src/main/generated/.cache/44c4d063d732316eaa79369b1208ae6d691e0a94",
+      "bytes": 416,
+      "matchesSecretName": false
+    },
+    {
+      "group": "26.2fabric",
+      "path": "src/main/generated/.cache/50f7f4765e47006fd446670d48a8ea2331b47f08",
+      "bytes": 4601,
+      "matchesSecretName": false
+    },
+    {
+      "group": "26.2fabric",
+      "path": "src/main/generated/.cache/893ee9b583dbbf1e88796054d1fa51b23acfeca5",
+      "bytes": 318,
+      "matchesSecretName": false
+    },
+    {
+      "group": "26.2fabric",
+      "path": "src/main/generated/.cache/952f2d7f1c4a8a494097c1cdc8e26f0dbc946af7",
+      "bytes": 141,
+      "matchesSecretName": false
+    },
+    {
+      "group": "26.2fabric",
+      "path": "src/main/generated/.cache/971e2df06900350abe1cb166783df94aa4be8cb8",
+      "bytes": 141,
+      "matchesSecretName": false
+    },
+    {
+      "group": "26.2fabric",
+      "path": "src/main/generated/.cache/a505df5f26ea2b7386752acf641a649846829c5b",
+      "bytes": 289,
+      "matchesSecretName": false
+    },
+    {
+      "group": "26.2fabric",
+      "path": "src/main/generated/.cache/d4395cb686e0bf3a054bfc5467b648e1cba59e9a",
+      "bytes": 1033,
+      "matchesSecretName": false
     }
   ],
   "links": [],
